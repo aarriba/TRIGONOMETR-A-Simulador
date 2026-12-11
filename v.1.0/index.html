@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrigonoLab Bachillerato / Batxilergoa</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f9;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --secondary: #0f766e;
+      --accent: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Banner superior obligatorio */
+    .top-disclaimer {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .disclaimer-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .lang-toggle-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: 1px solid #60a5fa;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .lang-toggle-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .lang-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Barra de navegación y controles globales */
+    header.app-header {
+      background: var(--surface);
+      padding: 16px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.3rem;
+    }
+
+    .brand h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .global-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .control-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .control-pill select {
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .score-badge {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pantalla de Inicio */
+    .hero-banner {
+      text-align: center;
+      background: var(--surface);
+      padding: 36px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero-banner h2 {
+      font-size: 2.3rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .menu-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .menu-card-tag {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .menu-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .menu-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+    }
+    .btn-secondary:hover { background: #115e59; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-accent:hover { background: #b45309; }
+
+    /* Subcabecera de sección */
+    .section-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title-group h2 {
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+
+    /* Layout de trabajo (Gráfico + Formulario) */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .svg-box {
+      width: 100%;
+      height: 310px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Formulario de variables del triángulo */
+    .vars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .var-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .var-field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .var-field input {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+
+    .var-field input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .var-field input.known-val {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .var-field input.correct-val {
+      background-color: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .var-field input.wrong-val {
+      background-color: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .extra-metrics {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Cajas de alerta y feedback */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.success {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.error {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-box.info {
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0c4a6e;
+    }
+
+    /* Enunciados de problemas */
+    .problem-statement {
+      font-size: 1.06rem;
+      background: var(--surface-alt);
+      padding: 18px;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .problem-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sketch-container {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .sketch-container.visible {
+      display: block;
+    }
+
+    /* Tabs de solución múltiple (Caso ambiguo) */
+    .sol-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sol-tab {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .sol-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .badge-info {
+      display: inline-block;
+      padding: 3px 8px;
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Franja superior obligatoria -->
+  <div class="top-disclaimer">
+    <div class="disclaimer-text" id="disclaimer-text">
+      Aplicación creada por a.arriba@irakasle.ehu.eus con la ayuda de una IA para generar el código (última revisión el 11/12/2026). Esta herramienta puede tener fallos, así que todas las sugerencias o correcciones se atenderán por dicho correo electrónico.
+    </div>
+    <button class="lang-toggle-btn" id="lang-toggle-btn" onclick="toggleLanguage()">Euskara (EUS)</button>
+  </div>
+
+  <!-- Cabecera principal -->
+  <header class="app-header">
+    <div class="brand" onclick="navigateTo('home')">
+      <div class="brand-icon">△</div>
+      <h1 id="app-title">TrigonoLab Bachillerato</h1>
+    </div>
+
+    <div class="global-controls">
+      <div class="control-pill">
+        <span id="lbl-units">Unidades:</span>
+        <select id="unit-select" onchange="onSettingsChange()">
+          <option value="deg" id="opt-deg">Grados (°)</option>
+          <option value="rad" id="opt-rad">Radianes (rad)</option>
+        </select>
+      </div>
+
+      <div class="control-pill">
+        <span id="lbl-diff">Nivel:</span>
+        <select id="diff-select" onchange="onSettingsChange()">
+          <option value="basic" id="opt-basic">Básico (Rectángulos / Directos)</option>
+          <option value="standard" id="opt-standard" selected>Estándar (Seno / Coseno)</option>
+          <option value="challenge" id="opt-challenge">Reto (Incluye Caso Ambiguo)</option>
+        </select>
+      </div>
+
+      <div class="score-badge" id="score-display">Aciertos: 0 / 0</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PANTALLA 0: MENÚ PRINCIPAL -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-banner">
+        <h2 id="hero-title">Simulador de Trigonometría de Bachillerato</h2>
+        <p id="hero-subtitle">Practica la resolución de triángulos rectángulos y oblicuángulos, resuelve problemas contextualizados con datos aleatorios o diseña tus propios triángulos para ponerte a prueba.</p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- Tarjeta Modo A -->
+        <div class="menu-card" onclick="navigateTo('modeA')">
+          <div>
+            <span class="menu-card-tag" id="tag-modeA">MODO A · PRÁCTICA</span>
+            <h3 id="title-modeA">Completar el triángulo</h3>
+            <p id="desc-modeA">Genera triángulos aleatorios con 3 datos conocidos. Calcula los lados y ángulos restantes aplicando razones trigonométricas, Teorema del Seno y Teorema del Coseno.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-go-modeA">Comenzar práctica →</button>
+        </div>
+
+        <!-- Tarjeta Modo B -->
+        <div class="menu-card" onclick="navigateTo('modeB')">
+          <div>
+            <span class="menu-card-tag" id="tag-modeB">MODO B · APLICACIÓN</span>
+            <h3 id="title-modeB">Problemas de triángulos</h3>
+            <p id="desc-modeB">Enunciados contextualizados de nivel Bachillerato (doble observación, topografía, navegación y geometría en 3D) con valores aleatorios y croquis desplegable.</p>
+          </div>
+          <button class="btn btn-secondary" id="btn-go-modeB">Resolver problemas →</button>
+        </div>
+
+        <!-- Tarjeta Modo C -->
+        <div class="menu-card" onclick="navigateTo('modeC')">
+          <div>
+            <span class="menu-card-tag" id="tag-modeC">MODO C · EXPLORADOR</span>
+            <h3 id="title-modeC">Crear y resolver triángulos</h3>
+            <p id="desc-modeC">Introduce 3 datos cualesquiera para construir tu propio triángulo. Elige si quieres intentar resolver las incógnitas tú mismo o ver la solución completa.</p>
+          </div>
+          <button class="btn btn-accent" id="btn-go-modeC">Abrir constructor →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA MODO A: COMPLETAR EL TRIÁNGULO -->
+    <section id="screen-modeA" class="screen">
+      <div class="section-topbar">
+        <div class="section-title-group">
+          <button class="btn btn-outline" onclick="navigateTo('home')" id="btn-back-A">← Menú</button>
+          <h2 id="header-modeA">Completar el triángulo</h2>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="badge-info" id="modeA-type-badge">Caso: LAL</span>
+          <button class="btn btn-primary" onclick="generateModeA()" id="btn-new-A">Nuevo triángulo</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <!-- Panel izquierdo: SVG y configuración -->
+        <div class="panel">
+          <div class="svg-box" id="svg-container-A"></div>
+          <p style="font-size:0.85rem; color:var(--text-muted);" id="note-round-A">
+            * Nota: El dibujo es esquemático. Introduce los resultados redondeados a 2 decimales (tolerancia ±0.06).
+          </p>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-area-A" onchange="toggleAreaFieldsA()" />
+            <span id="lbl-chk-area-A">Incluir cálculo de Perímetro y Área</span>
+          </label>
+        </div>
+
+        <!-- Panel derecho: Entradas y verificación -->
+        <div class="panel">
+          <h3 id="sub-datos-A">Datos del triángulo (a, b, c: lados; A, B, C: ángulos opuestos)</h3>
+
+          <div id="ambiguous-selector-A" style="display:none; margin-top:12px; padding:10px; background:#fef3c7; border-radius:8px;">
+            <label style="font-weight:700; font-size:0.9rem; display:block; margin-bottom:6px;" id="lbl-amb-count-A">
+              ¿Cuántos triángulos distintos existen con estos datos?
+            </label>
+            <select id="sel-amb-count-A" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border); font-weight:600;">
+              <option value="1" id="opt-sol-1">1 solución</option>
+              <option value="2" id="opt-sol-2">2 soluciones (Triángulo 1 y Triángulo 2)</option>
+              <option value="0" id="opt-sol-0">0 soluciones (Triángulo imposible)</option>
+            </select>
+          </div>
+
+          <div class="vars-grid" id="grid-inputs-A">
+            <div class="var-field">
+              <label><span>Lado a</span><span class="unit-len">u</span></label>
+              <input type="number" step="any" id="inA-a" />
+            </div>
+            <div class="var-field">
+              <label><span id="lbl-angA-A">Ángulo A</span><span class="unit-ang">°</span></label>
+              <input type="number" step="any" id="inA-A" />
+            </div>
+            <div class="var-field">
+              <label><span>Lado b</span><span class="unit-len">u</span></label>
+              <input type="number" step="any" id="inA-b" />
+            </div>
+            <div class="var-field">
+              <label><span id="lbl-angB-A">Ángulo B</span><span class="unit-ang">°</span></label>
+              <input type="number" step="any" id="inA-B" />
+            </div>
+            <div class="var-field">
+              <label><span>Lado c</span><span class="unit-len">u</span></label>
+              <input type="number" step="any" id="inA-c" />
+            </div>
+            <div class="var-field">
+              <label><span id="lbl-angC-A">Ángulo C</span><span class="unit-ang">°</span></label>
+              <input type="number" step="any" id="inA-C" />
+            </div>
+          </div>
+
+          <div class="extra-metrics" id="extra-fields-A" style="display:none;">
+            <div class="var-field">
+              <label><span id="lbl-perim-A">Perímetro (P)</span><span>u</span></label>
+              <input type="number" step="any" id="inA-P" />
+            </div>
+            <div class="var-field">
+              <label><span id="lbl-area-A">Área (S)</span><span>u²</span></label>
+              <input type="number" step="any" id="inA-S" />
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button class="btn btn-primary" onclick="checkModeA()" id="btn-check-A">Comprobar respuestas</button>
+            <button class="btn btn-outline" onclick="revealModeA()" id="btn-solve-A">Ver solución</button>
+          </div>
+
+          <div class="feedback-box" id="feedback-A"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA MODO B: PROBLEMAS CONTEXTUALIZADOS -->
+    <section id="screen-modeB" class="screen">
+      <div class="section-topbar">
+        <div class="section-title-group">
+          <button class="btn btn-outline" onclick="navigateTo('home')" id="btn-back-B">← Menú</button>
+          <h2 id="header-modeB">Problemas de triángulos</h2>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <select id="prob-category-select" class="control-pill" style="font-weight:600;" onchange="generateModeB()">
+            <option value="all" id="opt-cat-all">Todos los tipos</option>
+            <option value="double" id="opt-cat-double">Doble observación (Alturas)</option>
+            <option value="topo" id="opt-cat-topo">Topografía y distancias</option>
+            <option value="nav" id="opt-cat-nav">Navegación y rumbos</option>
+            <option value="3d" id="opt-cat-3d">Geometría en 3D básico</option>
+          </select>
+          <button class="btn btn-secondary" onclick="generateModeB()" id="btn-new-B">Nuevo problema</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <!-- Panel izquierdo: Enunciado e incógnitas -->
+        <div class="panel">
+          <span class="badge-info" id="prob-cat-badge" style="margin-bottom:10px;">Topografía</span>
+          <div class="problem-statement" id="prob-text"></div>
+
+          <div class="problem-inputs" id="prob-inputs-container"></div>
+
+          <div class="action-bar">
+            <button class="btn btn-secondary" onclick="checkModeB()" id="btn-check-B">Comprobar</button>
+            <button class="btn btn-outline" onclick="toggleSketchB()" id="btn-sketch-B">Mostrar croquis de ayuda</button>
+            <button class="btn btn-outline" onclick="revealModeB()" id="btn-solve-B">Ver solución</button>
+          </div>
+
+          <div class="feedback-box" id="feedback-B"></div>
+        </div>
+
+        <!-- Panel derecho: Croquis dinámico -->
+        <div class="panel">
+          <h3 id="title-sketch-B" style="margin-bottom:10px;">Esquema geométrico</h3>
+          <p id="hint-sketch-B" style="color:var(--text-muted); font-size:0.92rem; margin-bottom:12px;">
+            Intenta dibujar primero tu propio esquema en papel. Si necesitas ayuda visual, pulsa "Mostrar croquis de ayuda".
+          </p>
+          <div class="svg-box sketch-container" id="svg-container-B"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA MODO C: CONSTRUCTOR Y RESOLVEDOR LIBRE -->
+    <section id="screen-modeC" class="screen">
+      <div class="section-topbar">
+        <div class="section-title-group">
+          <button class="btn btn-outline" onclick="navigateTo('home')" id="btn-back-C">← Menú</button>
+          <h2 id="header-modeC">Crear y resolver triángulos libres</h2>
+        </div>
+        <button class="btn btn-outline" onclick="resetModeC()" id="btn-reset-C">Limpiar todo</button>
+      </div>
+
+      <div class="workspace">
+        <!-- Panel izquierdo: Visualización SVG -->
+        <div class="panel">
+          <div class="sol-tabs" id="sol-tabs-C" style="display:none;">
+            <button class="sol-tab active" onclick="selectSolTabC(0)" id="tab-sol1-C">Solución 1</button>
+            <button class="sol-tab" onclick="selectSolTabC(1)" id="tab-sol2-C">Solución 2 (Caso ambiguo)</button>
+          </div>
+          <div class="svg-box" id="svg-container-C"></div>
+          <p style="font-size:0.88rem; color:var(--text-muted);" id="guide-modeC">
+            Paso 1: Escribe exactamente 3 datos conocidos del triángulo y pulsa "Construir triángulo". Luego elige si quieres resolverlo tú o ver la solución.
+          </p>
+        </div>
+
+        <!-- Panel derecho: Formulario interactivo en 2 fases -->
+        <div class="panel">
+          <h3 id="step-title-C">Paso 1: Introduce 3 datos conocidos</h3>
+
+          <div class="vars-grid" id="grid-inputs-C">
+            <div class="var-field">
+              <label><span>Lado a</span><span class="unit-len">u</span></label>
+              <input type="number" step="any" id="inC-a" placeholder="Ej: 8" />
+            </div>
+            <div class="var-field">
+              <label><span id="lbl-angA-C">Ángulo A</span><span class="unit-ang">°</span></label>
+              <input type="number" step="any" id="inC-A" placeholder="Ej: 45" />
+            </div>
+            <div class="var-field">
+              <label><span>Lado b</span><span class="unit-len">u</span></label>
+              <input type="number" step="any" id="inC-b" placeholder="Ej: 10" />
+            </div>
+            <div class="var-field">
+              <label><span id="lbl-angB-C">Ángulo B</span><span class="unit-ang">°</span></label>
+              <input type="number" step="any" id="inC-B" />
+            </div>
+            <div class="var-field">
+              <label><span>Lado c</span><span class="unit-len">u</span></label>
+              <input type="number" step="any" id="inC-c" />
+            </div>
+            <div class="var-field">
+              <label><span id="lbl-angC-C">Ángulo C</span><span class="unit-ang">°</span></label>
+              <input type="number" step="any" id="inC-C" />
+            </div>
+          </div>
+
+          <div class="extra-metrics" id="extra-fields-C" style="display:none;">
+            <div class="var-field">
+              <label><span id="lbl-perim-C">Perímetro (P)</span><span>u</span></label>
+              <input type="number" step="any" id="inC-P" />
+            </div>
+            <div class="var-field">
+              <label><span id="lbl-area-C">Área (S)</span><span>u²</span></label>
+              <input type="number" step="any" id="inC-S" />
+            </div>
+          </div>
+
+          <!-- Botonera Fase 1 -->
+          <div class="action-bar" id="actions-phase1-C">
+            <button class="btn btn-accent" onclick="buildTriangleC()" id="btn-build-C">Construir triángulo</button>
+          </div>
+
+          <!-- Botonera Fase 2 (Tras validar el triángulo) -->
+          <div class="action-bar" id="actions-phase2-C" style="display:none;">
+            <button class="btn btn-primary" onclick="startUserSolveC()" id="btn-try-solve-C">Intentar resolverlo yo</button>
+            <button class="btn btn-secondary" onclick="showFullSolutionC()" id="btn-show-sol-C">Mostrar solución completa</button>
+            <button class="btn btn-outline" onclick="editInputsC()" id="btn-edit-C">Modificar datos</button>
+          </div>
+
+          <!-- Botonera Fase 3 (Usuario resolviendo su propio triángulo) -->
+          <div class="action-bar" id="actions-phase3-C" style="display:none;">
+            <button class="btn btn-primary" onclick="checkUserSolveC()" id="btn-check-C">Comprobar mis cálculos</button>
+            <button class="btn btn-secondary" onclick="showFullSolutionC()" id="btn-reveal-C">Ver solución</button>
+            <button class="btn btn-outline" onclick="editInputsC()" id="btn-edit2-C">Cambiar triángulo</button>
+          </div>
+
+          <div class="feedback-box" id="feedback-C"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. ESTADO GLOBAL E INTERNACIONALIZACIÓN (ES / EUS)
+       ========================================================================== */
+    let currentLang = 'es';
+    let scoreHits = 0;
+    let scoreTotal = 0;
+
+    // Fecha de generación
+    const REVISION_DATE = '11/12/2026';
+
+    const i18n = {
+      es: {
+        disclaimer: `Aplicación creada por a.arriba@irakasle.ehu.eus con la ayuda de una IA para generar el código (última revisión el ${REVISION_DATE}). Esta herramienta puede tener fallos, así que todas las sugerencias o correcciones se atenderán por dicho correo electrónico.`,
+        langBtn: 'Euskara (EUS)',
+        appTitle: 'TrigonoLab Bachillerato',
+        lblUnits: 'Unidades:',
+        optDeg: 'Grados (°)',
+        optRad: 'Radianes (rad)',
+        lblDiff: 'Nivel:',
+        optBasic: 'Básico (Rectángulos / Directos)',
+        optStandard: 'Estándar (Seno / Coseno)',
+        optChallenge: 'Reto (Incluye Caso Ambiguo)',
+        score: (h, t) => `Aciertos: ${h} / ${t}`,
+        heroTitle: 'Simulador de Trigonometría de Bachillerato',
+        heroSubtitle: 'Practica la resolución de triángulos rectángulos y oblicuángulos, resuelve problemas contextualizados con datos aleatorios o diseña tus propios triángulos para ponerte a prueba.',
+        tagModeA: 'MODO A · PRÁCTICA',
+        titleModeA: 'Completar el triángulo',
+        descModeA: 'Genera triángulos aleatorios con 3 datos conocidos. Calcula los lados y ángulos restantes aplicando razones trigonométricas, Teorema del Seno y Teorema del Coseno.',
+        btnGoModeA: 'Comenzar práctica →',
+        tagModeB: 'MODO B · APLICACIÓN',
+        titleModeB: 'Problemas de triángulos',
+        descModeB: 'Enunciados contextualizados de nivel Bachillerato (doble observación, topografía, navegación y geometría en 3D) con valores aleatorios y croquis desplegable.',
+        btnGoModeB: 'Resolver problemas →',
+        tagModeC: 'MODO C · EXPLORADOR',
+        titleModeC: 'Crear y resolver triángulos',
+        descModeC: 'Introduce 3 datos cualesquiera para construir tu propio triángulo. Elige si quieres intentar resolver las incógnitas tú mismo o ver la solución completa.',
+        btnGoModeC: 'Abrir constructor →',
+        btnBack: '← Menú',
+        headerModeA: 'Completar el triángulo',
+        btnNewA: 'Nuevo triángulo',
+        noteRoundA: '* Nota: El dibujo es esquemático. Introduce los resultados redondeados a 2 decimales (tolerancia ±0.06).',
+        lblChkAreaA: 'Incluir cálculo de Perímetro y Área',
+        subDatosA: 'Datos del triángulo (a, b, c: lados; A, B, C: ángulos opuestos)',
+        lblAmbCountA: '¿Cuántos triángulos distintos existen con estos datos?',
+        optSol1: '1 solución',
+        optSol2: '2 soluciones (Triángulo 1 y Triángulo 2)',
+        optSol0: '0 soluciones (Triángulo imposible)',
+        sideLabel: (x) => `Lado ${x}`,
+        angleLabel: (x) => `Ángulo ${x}`,
+        perimLabel: 'Perímetro (P)',
+        areaLabel: 'Área (S)',
+        btnCheckA: 'Comprobar respuestas',
+        btnSolveA: 'Ver solución',
+        headerModeB: 'Problemas de triángulos',
+        optCatAll: 'Todos los tipos',
+        optCatDouble: 'Doble observación (Alturas)',
+        optCatTopo: 'Topografía y distancias',
+        optCatNav: 'Navegación y rumbos',
+        optCat3d: 'Geometría en 3D básico',
+        btnNewB: 'Nuevo problema',
+        btnCheckB: 'Comprobar',
+        btnSketchShow: 'Mostrar croquis de ayuda',
+        btnSketchHide: 'Ocultar croquis',
+        btnSolveB: 'Ver solución',
+        titleSketchB: 'Esquema geométrico',
+        hintSketchB: 'Intenta dibujar primero tu propio esquema en papel. Si necesitas ayuda visual, pulsa "Mostrar croquis de ayuda".',
+        headerModeC: 'Crear y resolver triángulos libres',
+        btnResetC: 'Limpiar todo',
+        tabSol1C: 'Solución 1',
+        tabSol2C: 'Solución 2 (Caso ambiguo)',
+        guideModeC: 'Paso 1: Escribe exactamente 3 datos conocidos del triángulo y pulsa "Construir triángulo". Luego elige si quieres resolverlo tú o ver la solución.',
+        stepTitle1C: 'Paso 1: Introduce 3 datos conocidos',
+        stepTitle2C: 'Paso 2: Triángulo construido. ¿Qué deseas hacer?',
+        stepTitle3C: 'Paso 3: Completa los datos desconocidos del triángulo',
+        btnBuildC: 'Construir triángulo',
+        btnTrySolveC: 'Intentar resolverlo yo',
+        btnShowSolC: 'Mostrar solución completa',
+        btnEditC: 'Modificar datos',
+        btnCheckC: 'Comprobar mis cálculos',
+        btnRevealC: 'Ver solución',
+        btnEdit2C: 'Cambiar triángulo',
+        // Mensajes dinámicos
+        msgCorrect: '¡Excelente! Todos los valores son correctos.',
+        msgPartial: 'Hay algún valor incorrecto o vacío. Revisa las casillas marcadas en rojo.',
+        msgSolutionShown: 'Solución completa mostrada en las casillas.',
+        msgNeed3: 'Por favor, introduce exactamente 3 valores numéricos positivos para definir el triángulo.',
+        msgAAA: 'Has introducido 3 ángulos (AAA). Existen infinitos triángulos semejantes; necesitas al menos un lado.',
+        msgAngleSum: 'La suma de los ángulos conocidos es igual o mayor que 180° (π rad). El triángulo es imposible.',
+        msgTriangleIneq: 'Los lados no cumplen la desigualdad triangular (la suma de dos lados debe ser mayor que el tercero).',
+        msgNoTriangle: 'Con los datos introducidos no se puede formar ningún triángulo cerrado (el lado opuesto al ángulo es demasiado corto).',
+        msgValid1: 'Triángulo válido (solución única). Elige si quieres resolverlo tú o ver la solución.',
+        msgValid2: '¡Atención! Has generado un caso ambiguo (LLA) con 2 triángulos posibles. Elige cómo continuar.',
+        msgAmbSolved: 'Nota: Este caso tiene 2 soluciones posibles. Se han validado tus datos frente a las soluciones válidas.',
+        caseNames: {
+          rect: 'Triángulo Rectángulo',
+          LAL: 'Caso LAL (Teorema del Coseno)',
+          LLL: 'Caso LLL (Teorema del Coseno)',
+          ALA: 'Caso ALA / AAL (Teorema del Seno)',
+          LLA: 'Caso LLA (Posible caso ambiguo)'
+        }
+      },
+      eus: {
+        disclaimer: `a.arriba@irakasle.ehu.eus-ek sortutako aplikazioa, kodea sortzeko AA baten laguntzarekin (azken berrikuspena: ${REVISION_DATE}). Tresna honek akatsak izan ditzake; beraz, iradokizun edo zuzenketa guztiak helbide elektroniko horretan jasoko dira.`,
+        langBtn: 'Español (ES)',
+        appTitle: 'TrigonoLab Batxilergoa',
+        lblUnits: 'Unitateak:',
+        optDeg: 'Graduak (°)',
+        optRad: 'Radianak (rad)',
+        lblDiff: 'Maila:',
+        optBasic: 'Oinarrizkoa (Zuzenak / Zuzenekoak)',
+        optStandard: 'Estandarra (Sinua / Kosinua)',
+        optChallenge: 'Erronka (Kasu anbiguoa barne)',
+        score: (h, t) => `Asmatutakoak: ${h} / ${t}`,
+        heroTitle: 'Batxilergoko Trigonometria Simulagailua',
+        heroSubtitle: 'Praktikatu triangelu zuzenen eta zeiharren ebazpena, ebatzi ausazko datuak dituzten problemak edo sortu zure triangeluak zeure burua probatzeko.',
+        tagModeA: 'A MODUA · PRAKTIKA',
+        titleModeA: 'Triangelua osatu',
+        descModeA: 'Sortu 3 datu ezagun dituzten ausazko triangeluak. Kalkulatu falta diren aldeak eta angeluak arrazoi trigonometrikoak, Sinuaren Teorema eta Kosinuaren Teorema erabiliz.',
+        btnGoModeA: 'Praktika hasi →',
+        tagModeB: 'B MODUA · APLIKAZIOA',
+        titleModeB: 'Triangeluen problemak',
+        descModeB: 'Batxilergo mailako testuinguruko enuntziatuak (behaketa bikoitza, topografia, nabigazioa eta 3D geometria) ausazko balioekin eta krokis hedagarriarekin.',
+        btnGoModeB: 'Problemak ebatzi →',
+        tagModeC: 'C MODUA · ESPLORATZAILEA',
+        titleModeC: 'Triangeluak sortu eta ebatzi',
+        descModeC: 'Sartu edozein 3 datu zure triangelua eraikitzeko. Aukeratu ezezagunak zuk zeuk ebatzi nahi dituzun edo ebazpen osoa ikusi nahi duzun.',
+        btnGoModeC: 'Eraikitzailea ireki →',
+        btnBack: '← Menua',
+        headerModeA: 'Triangelua osatu',
+        btnNewA: 'Triangelu berria',
+        noteRoundA: '* Oharra: Marrazkia eskematikoa da. Sartu emaitzak 2 hamartarretara biribilduta (±0.06ko tolerantzia).',
+        lblChkAreaA: 'Perimetroaren eta Azaleraren kalkulua sartu',
+        subDatosA: 'Triangeluaren datuak (a, b, c: aldeak; A, B, C: aurkako angeluak)',
+        lblAmbCountA: 'Zenbat triangelu desberdin existitzen dira datu hauekin?',
+        optSol1: 'Soluzio 1',
+        optSol2: '2 soluzio (1. Triangelua eta 2. Triangelua)',
+        optSol0: '0 soluzio (Triangelu ezinezkoa)',
+        sideLabel: (x) => `${x} aldea`,
+        angleLabel: (x) => `${x} angelua`,
+        perimLabel: 'Perimetroa (P)',
+        areaLabel: 'Azalera (S)',
+        btnCheckA: 'Erantzunak egiaztatu',
+        btnSolveA: 'Ebazpena ikusi',
+        headerModeB: 'Triangeluen problemak',
+        optCatAll: 'Mota guztiak',
+        optCatDouble: 'Behaketa bikoitza (Altuerak)',
+        optCatTopo: 'Topografia eta distantziak',
+        optCatNav: 'Nabigazioa eta norabideak',
+        optCat3d: 'Oinarrizko 3D geometria',
+        btnNewB: 'Problema berria',
+        btnCheckB: 'Egiaztatu',
+        btnSketchShow: 'Laguntza-krokisa erakutsi',
+        btnSketchHide: 'Krokisa ezkutatu',
+        btnSolveB: 'Ebazpena ikusi',
+        titleSketchB: 'Eskema geometrikoa',
+        hintSketchB: 'Saiatu lehenengo zure eskema paperean marrazten. Ikusizko laguntza behar baduzu, sakatu "Laguntza-krokisa erakutsi".',
+        headerModeC: 'Triangelu libreak sortu eta ebatzi',
+        btnResetC: 'Dena garbitu',
+        tabSol1C: '1. Soluzioa',
+        tabSol2C: '2. Soluzioa (Kasu anbiguoa)',
+        guideModeC: '1. urratsa: Idatzi triangeluaren 3 datu ezagun zehatz eta sakatu "Triangelua eraiki". Ondoren, aukeratu zuk ebatzi nahi duzun edo ebazpena ikusi.',
+        stepTitle1C: '1. urratsa: Sartu 3 datu ezagun',
+        stepTitle2C: '2. urratsa: Triangelua eraikita. Zer egin nahi duzu?',
+        stepTitle3C: '3. urratsa: Osatu triangeluaren datu ezezagunak',
+        btnBuildC: 'Triangelua eraiki',
+        btnTrySolveC: 'Nik neuk ebatzi',
+        btnShowSolC: 'Ebazpen osoa erakutsi',
+        btnEditC: 'Datuak aldatu',
+        btnCheckC: 'Nire kalkuluak egiaztatu',
+        btnRevealC: 'Ebazpena ikusi',
+        btnEdit2C: 'Triangelua aldatu',
+        // Mensajes dinámicos
+        msgCorrect: 'Bikain! Balio guztiak zuzenak dira.',
+        msgPartial: 'Balio okerren bat edo hutsik dagoen bat dago. Berrikusi gorriz markatutako laukiak.',
+        msgSolutionShown: 'Ebazpen osoa laukietan erakutsi da.',
+        msgNeed3: 'Mesedez, sartu 3 zenbaki-balio positibo zehatz triangelua definitzeko.',
+        msgAAA: '3 angelu sartu dituzu (AAA). Infinitu triangelu antzeko existitzen dira; gutxienez alde bat behar duzu.',
+        msgAngleSum: 'Ezagutzen diren angeluen batura 180° (π rad) edo handiagoa da. Triangelua ezinezkoa da.',
+        msgTriangleIneq: 'Aldeek ez dute desberdintza triangeluarra betetzen (bi alderen baturak hirugarrena baino handiagoa izan behar du).',
+        msgNoTriangle: 'Sartutako datuekin ezin da triangelu itxirik osatu (angeluaren aurkako aldea laburregia da).',
+        msgValid1: 'Triangelu balioduna (soluzio bakarra). Aukeratu zuk ebatzi nahi duzun edo ebazpena ikusi.',
+        msgValid2: 'Kontuz! 2 triangelu posible dituen kasu anbiguo bat (LLA) sortu duzu. Aukeratu nola jarraitu.',
+        msgAmbSolved: 'Oharra: Kasu honek 2 soluzio posible ditu. Zure datuak soluzio baliodunekin alderatu dira.',
+        caseNames: {
+          rect: 'Triangelu Zuzena',
+          LAL: 'LAL Kasua (Kosinuaren Teorema)',
+          LLL: 'LLL Kasua (Kosinuaren Teorema)',
+          ALA: 'ALA / AAL Kasua (Sinuaren Teorema)',
+          LLA: 'LLA Kasua (Kasu anbiguo posiblea)'
+        }
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'es' ? 'eus' : 'es';
+      applyTranslations();
+    }
+
+    function getUnitMode() {
+      return document.getElementById('unit-select').value; // 'deg' | 'rad'
+    }
+
+    function getDiffMode() {
+      return document.getElementById('diff-select').value; // 'basic' | 'standard' | 'challenge'
+    }
+
+    function formatAngle(degVal) {
+      if (getUnitMode() === 'deg') return round2(degVal);
+      return round2((degVal * Math.PI) / 180);
+    }
+
+    function toDegrees(inputVal) {
+      if (getUnitMode() === 'deg') return inputVal;
+      return (inputVal * 180) / Math.PI;
+    }
+
+    function round2(num) {
+      return Math.round((num + Number.EPSILON) * 100) / 100;
+    }
+
+    function applyTranslations() {
+      const t = i18n[currentLang];
+      document.getElementById('disclaimer-text').textContent = t.disclaimer;
+      document.getElementById('lang-toggle-btn').textContent = t.langBtn;
+      document.getElementById('app-title').textContent = t.appTitle;
+      document.getElementById('lbl-units').textContent = t.lblUnits;
+      document.getElementById('opt-deg').textContent = t.optDeg;
+      document.getElementById('opt-rad').textContent = t.optRad;
+      document.getElementById('lbl-diff').textContent = t.lblDiff;
+      document.getElementById('opt-basic').textContent = t.optBasic;
+      document.getElementById('opt-standard').textContent = t.optStandard;
+      document.getElementById('opt-challenge').textContent = t.optChallenge;
+      document.getElementById('score-display').textContent = t.score(scoreHits, scoreTotal);
+
+      // Home
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+      document.getElementById('tag-modeA').textContent = t.tagModeA;
+      document.getElementById('title-modeA').textContent = t.titleModeA;
+      document.getElementById('desc-modeA').textContent = t.descModeA;
+      document.getElementById('btn-go-modeA').textContent = t.btnGoModeA;
+      document.getElementById('tag-modeB').textContent = t.tagModeB;
+      document.getElementById('title-modeB').textContent = t.titleModeB;
+      document.getElementById('desc-modeB').textContent = t.descModeB;
+      document.getElementById('btn-go-modeB').textContent = t.btnGoModeB;
+      document.getElementById('tag-modeC').textContent = t.tagModeC;
+      document.getElementById('title-modeC').textContent = t.titleModeC;
+      document.getElementById('desc-modeC').textContent = t.descModeC;
+      document.getElementById('btn-go-modeC').textContent = t.btnGoModeC;
+
+      // Botones atrás
+      document.getElementById('btn-back-A').textContent = t.btnBack;
+      document.getElementById('btn-back-B').textContent = t.btnBack;
+      document.getElementById('btn-back-C').textContent = t.btnBack;
+
+      // Modo A
+      document.getElementById('header-modeA').textContent = t.headerModeA;
+      document.getElementById('btn-new-A').textContent = t.btnNewA;
+      document.getElementById('note-round-A').textContent = t.noteRoundA;
+      document.getElementById('lbl-chk-area-A').textContent = t.lblChkAreaA;
+      document.getElementById('sub-datos-A').textContent = t.subDatosA;
+      document.getElementById('lbl-amb-count-A').textContent = t.lblAmbCountA;
+      document.getElementById('opt-sol-1').textContent = t.optSol1;
+      document.getElementById('opt-sol-2').textContent = t.optSol2;
+      document.getElementById('opt-sol-0').textContent = t.optSol0;
+      document.getElementById('lbl-perim-A').textContent = t.perimLabel;
+      document.getElementById('lbl-area-A').textContent = t.areaLabel;
+      document.getElementById('btn-check-A').textContent = t.btnCheckA;
+      document.getElementById('btn-solve-A').textContent = t.btnSolveA;
+
+      // Modo B
+      document.getElementById('header-modeB').textContent = t.headerModeB;
+      document.getElementById('opt-cat-all').textContent = t.optCatAll;
+      document.getElementById('opt-cat-double').textContent = t.optCatDouble;
+      document.getElementById('opt-cat-topo').textContent = t.optCatTopo;
+      document.getElementById('opt-cat-nav').textContent = t.optCatNav;
+      document.getElementById('opt-cat-3d').textContent = t.optCat3d;
+      document.getElementById('btn-new-B').textContent = t.btnNewB;
+      document.getElementById('btn-check-B').textContent = t.btnCheckB;
+      document.getElementById('btn-solve-B').textContent = t.btnSolveB;
+      document.getElementById('title-sketch-B').textContent = t.titleSketchB;
+      document.getElementById('hint-sketch-B').textContent = t.hintSketchB;
+      const sketchVisible = document.getElementById('svg-container-B').classList.contains('visible');
+      document.getElementById('btn-sketch-B').textContent = sketchVisible ? t.btnSketchHide : t.btnSketchShow;
+
+      // Modo C
+      document.getElementById('header-modeC').textContent = t.headerModeC;
+      document.getElementById('btn-reset-C').textContent = t.btnResetC;
+      document.getElementById('tab-sol1-C').textContent = t.tabSol1C;
+      document.getElementById('tab-sol2-C').textContent = t.tabSol2C;
+      document.getElementById('guide-modeC').textContent = t.guideModeC;
+      document.getElementById('lbl-perim-C').textContent = t.perimLabel;
+      document.getElementById('lbl-area-C').textContent = t.areaLabel;
+      document.getElementById('btn-build-C').textContent = t.btnBuildC;
+      document.getElementById('btn-try-solve-C').textContent = t.btnTrySolveC;
+      document.getElementById('btn-show-sol-C').textContent = t.btnShowSolC;
+      document.getElementById('btn-edit-C').textContent = t.btnEditC;
+      document.getElementById('btn-check-C').textContent = t.btnCheckC;
+      document.getElementById('btn-reveal-C').textContent = t.btnRevealC;
+      document.getElementById('btn-edit2-C').textContent = t.btnEdit2C;
+
+      // Actualizar etiquetas de lados/ángulos y unidades
+      const uAng = getUnitMode() === 'deg' ? '°' : 'rad';
+      document.querySelectorAll('.unit-ang').forEach(el => el.textContent = uAng);
+
+      ['A', 'C'].forEach(mod => {
+        ['a', 'b', 'c'].forEach(side => {
+          const inp = document.getElementById(`in${mod}-${side}`);
+          if (inp && inp.previousElementSibling) {
+            inp.previousElementSibling.firstElementChild.textContent = t.sideLabel(side);
+          }
+        });
+        ['A', 'B', 'C'].forEach(ang => {
+          const el = document.getElementById(`lbl-ang${ang}-${mod}`);
+          if (el) el.textContent = t.angleLabel(ang);
+        });
+      });
+
+      // Re-renderizar contenidos activos para reflejar idioma
+      if (stateA.solutions) renderModeA();
+      if (currentProblemB) renderProblemBText();
+      if (stateC.phase > 1) updateStepTitleC();
+    }
+
+    function updateScore(hit) {
+      scoreTotal++;
+      if (hit) scoreHits++;
+      document.getElementById('score-display').textContent = i18n[currentLang].score(scoreHits, scoreTotal);
+    }
+
+    function navigateTo(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen-${screenId}`).classList.add('active');
+      if (screenId === 'modeA' && !stateA.solutions) generateModeA();
+      if (screenId === 'modeB' && !currentProblemB) generateModeB();
+      if (screenId === 'modeC' && stateC.phase === 1) drawEmptySVG('svg-container-C');
+    }
+
+    function onSettingsChange() {
+      applyTranslations();
+      if (document.getElementById('screen-modeA').classList.contains('active')) generateModeA();
+      if (document.getElementById('screen-modeB').classList.contains('active')) generateModeB();
+    }
+
+    /* ==========================================================================
+       2. MOTOR MATEMÁTICO DE RESOLUCIÓN DE TRIÁNGULOS
+       ========================================================================== */
+    const DEG2RAD = Math.PI / 180;
+    const RAD2DEG = 180 / Math.PI;
+
+    function solveTriangleFrom3(inputsDeg) {
+      // inputsDeg: { a, b, c, A, B, C } donde exactamente 3 son números > 0 y 3 son null
+      const keys = ['a', 'b', 'c', 'A', 'B', 'C'];
+      const known = keys.filter(k => inputsDeg[k] !== null && !isNaN(inputsDeg[k]));
+      if (known.length !== 3) return { status: 'error', reason: 'msgNeed3' };
+
+      for (const k of known) {
+        if (inputsDeg[k] <= 0) return { status: 'error', reason: 'msgNeed3' };
+      }
+
+      const sidesKnown = ['a', 'b', 'c'].filter(k => inputsDeg[k] !== null);
+      const anglesKnown = ['A', 'B', 'C'].filter(k => inputsDeg[k] !== null);
+
+      // Caso AAA
+      if (sidesKnown.length === 0) {
+        return { status: 'error', reason: 'msgAAA' };
+      }
+
+      // Comprobar suma de ángulos conocidos
+      const sumKnownAngles = anglesKnown.reduce((acc, k) => acc + inputsDeg[k], 0);
+      if (sumKnownAngles >= 180 - 1e-6) {
+        return { status: 'error', reason: 'msgAngleSum' };
+      }
+
+      // CASO 1: LLL (3 lados conocidos)
+      if (sidesKnown.length === 3) {
+        const { a, b, c } = inputsDeg;
+        if (a + b <= c + 1e-6 || a + c <= b + 1e-6 || b + c <= a + 1e-6) {
+          return { status: 'error', reason: 'msgTriangleIneq' };
+        }
+        const A = Math.acos((b * b + c * c - a * a) / (2 * b * c)) * RAD2DEG;
+        const B = Math.acos((a * a + c * c - b * b) / (2 * a * c)) * RAD2DEG;
+        const C = 180 - A - B;
+        return {
+          status: 'ok',
+          caseType: 'LLL',
+          solutions: [enrichSolution({ a, b, c, A, B, C })]
+        };
+      }
+
+      // CASO 2: ALA / AAL (1 lado y 2 ángulos)
+      if (anglesKnown.length === 2) {
+        let { a, b, c, A, B, C } = inputsDeg;
+        if (A === null) A = 180 - B - C;
+        if (B === null) B = 180 - A - C;
+        if (C === null) C = 180 - A - B;
+
+        let ratio;
+        if (a !== null) ratio = a / Math.sin(A * DEG2RAD);
+        else if (b !== null) ratio = b / Math.sin(B * DEG2RAD);
+        else ratio = c / Math.sin(C * DEG2RAD);
+
+        a = ratio * Math.sin(A * DEG2RAD);
+        b = ratio * Math.sin(B * DEG2RAD);
+        c = ratio * Math.sin(C * DEG2RAD);
+
+        return {
+          status: 'ok',
+          caseType: 'ALA',
+          solutions: [enrichSolution({ a, b, c, A, B, C })]
+        };
+      }
+
+      // CASO 3 y 4: 2 lados y 1 ángulo
+      // Distinguir si el ángulo es comprendido (LAL) o opuesto a uno de los lados (LLA)
+      const isLAL =
+        (inputsDeg.a !== null && inputsDeg.b !== null && inputsDeg.C !== null) ||
+        (inputsDeg.a !== null && inputsDeg.c !== null && inputsDeg.B !== null) ||
+        (inputsDeg.b !== null && inputsDeg.c !== null && inputsDeg.A !== null);
+
+      if (isLAL) {
+        let { a, b, c, A, B, C } = inputsDeg;
+        if (C !== null) {
+          c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(C * DEG2RAD));
+          A = Math.acos((b * b + c * c - a * a) / (2 * b * c)) * RAD2DEG;
+          B = 180 - A - C;
+        } else if (B !== null) {
+          b = Math.sqrt(a * a + c * c - 2 * a * c * Math.cos(B * DEG2RAD));
+          A = Math.acos((b * b + c * c - a * a) / (2 * b * c)) * RAD2DEG;
+          C = 180 - A - B;
+        } else if (A !== null) {
+          a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * DEG2RAD));
+          B = Math.acos((a * a + c * c - b * b) / (2 * a * c)) * RAD2DEG;
+          C = 180 - A - B;
+        }
+        return {
+          status: 'ok',
+          caseType: 'LAL',
+          solutions: [enrichSolution({ a, b, c, A, B, C })]
+        };
+      }
+
+      // CASO 4: LLA (Caso ambiguo)
+      // Identificar el par (lado1, angulo1) opuestos, y lado2
+      const pairs = [
+        { s: 'a', ang: 'A' },
+        { s: 'b', ang: 'B' },
+        { s: 'c', ang: 'C' }
+      ];
+      const oppPair = pairs.find(p => inputsDeg[p.s] !== null && inputsDeg[p.ang] !== null);
+      const adjSideKey = sidesKnown.find(s => s !== oppPair.s);
+      const thirdPair = pairs.find(p => p.s !== oppPair.s && p.s !== adjSideKey);
+
+      const s1 = inputsDeg[oppPair.s];
+      const ang1 = inputsDeg[oppPair.ang];
+      const s2 = inputsDeg[adjSideKey];
+
+      const sinAng2 = (s2 * Math.sin(ang1 * DEG2RAD)) / s1;
+
+      if (sinAng2 > 1 + 1e-6) {
+        return { status: 'error', reason: 'msgNoTriangle' };
+      }
+
+      const clampedSin = Math.min(1, sinAng2);
+      const ang2_1 = Math.asin(clampedSin) * RAD2DEG;
+      const ang2_2 = 180 - ang2_1;
+
+      const validSolutions = [];
+      [ang2_1, ang2_2].forEach((candAng2, idx) => {
+        if (idx === 1 && Math.abs(ang2_1 - ang2_2) < 1e-3) return; // Evitar duplicado si es rectángulo (90°)
+        const ang3 = 180 - ang1 - candAng2;
+        if (ang3 > 1e-4) {
+          const s3 = (s1 * Math.sin(ang3 * DEG2RAD)) / Math.sin(ang1 * DEG2RAD);
+          const solObj = {};
+          solObj[oppPair.s] = s1;
+          solObj[oppPair.ang] = ang1;
+          solObj[adjSideKey] = s2;
+          solObj[adjSideKey.toUpperCase()] = candAng2;
+          solObj[thirdPair.s] = s3;
+          solObj[thirdPair.ang] = ang3;
+          validSolutions.push(enrichSolution(solObj));
+        }
+      });
+
+      if (validSolutions.length === 0) {
+        return { status: 'error', reason: 'msgNoTriangle' };
+      }
+
+      return {
+        status: 'ok',
+        caseType: 'LLA',
+        solutions: validSolutions
+      };
+    }
+
+    function enrichSolution(sol) {
+      const P = sol.a + sol.b + sol.c;
+      const S = 0.5 * sol.a * sol.b * Math.sin(sol.C * DEG2RAD);
+      return { ...sol, P, S };
+    }
+
+    /* ==========================================================================
+       3. RENDERIZADO GRÁFICO SVG DINÁMICO DE TRIÁNGULOS
+       ========================================================================== */
+    function drawTriangleSVG(containerId, sol, knownMask = {}, secondarySol = null) {
+      const container = document.getElementById(containerId);
+      if (!sol) {
+        drawEmptySVG(containerId);
+        return;
+      }
+
+      // Colocamos el vértice C en (0,0), vértice B en (a, 0) y vértice A en (b*cos(C), -b*sin(C))
+      const getCoords = (tri) => {
+        const Cx = 0, Cy = 0;
+        const Bx = tri.a, By = 0;
+        const Ax = tri.b * Math.cos(tri.C * DEG2RAD);
+        const Ay = -tri.b * Math.sin(tri.C * DEG2RAD);
+        return { A: { x: Ax, y: Ay }, B: { x: Bx, y: By }, C: { x: Cx, y: Cy } };
+      };
+
+      const pts1 = getCoords(sol);
+      let allX = [pts1.A.x, pts1.B.x, pts1.C.x];
+      let allY = [pts1.A.y, pts1.B.y, pts1.C.y];
+
+      let pts2 = null;
+      if (secondarySol) {
+        pts2 = getCoords(secondarySol);
+        allX.push(pts2.A.x, pts2.B.x, pts2.C.x);
+        allY.push(pts2.A.y, pts2.B.y, pts2.C.y);
+      }
+
+      const minX = Math.min(...allX);
+      const maxX = Math.max(...allX);
+      const minY = Math.min(...allY);
+      const maxY = Math.max(...allY);
+
+      const width = maxX - minX || 1;
+      const height = maxY - minY || 1;
+
+      const svgW = 460;
+      const svgH = 300;
+      const pad = 52;
+
+      const scale = Math.min((svgW - 2 * pad) / width, (svgH - 2 * pad) / height);
+      const offsetX = (svgW - width * scale) / 2 - minX * scale;
+      const offsetY = (svgH - height * scale) / 2 - minY * scale;
+
+      const mapPt = (p) => ({
+        x: p.x * scale + offsetX,
+        y: p.y * scale + offsetY
+      });
+
+      const pA = mapPt(pts1.A);
+      const pB = mapPt(pts1.B);
+      const pC = mapPt(pts1.C);
+
+      const formatSideTxt = (key) => knownMask[key] ? `${key} = ${round2(sol[key])}` : `${key} = ?`;
+      const formatAngTxt = (key) => knownMask[key] ? `${key} = ${formatAngle(sol[key])}${getUnitMode() === 'deg' ? '°' : ''}` : `${key}`;
+
+      // Puntos medios para etiquetas de lados
+      const midA = { x: (pB.x + pC.x) / 2, y: (pB.y + pC.y) / 2 + 18 };
+      const midB = { x: (pA.x + pC.x) / 2 - 26, y: (pA.y + pC.y) / 2 };
+      const midC = { x: (pA.x + pB.x) / 2 + 26, y: (pA.y + pB.y) / 2 };
+
+      let secondarySvg = '';
+      if (pts2) {
+        const p2A = mapPt(pts2.A);
+        const p2B = mapPt(pts2.B);
+        const p2C = mapPt(pts2.C);
+        secondarySvg = `
+          <polygon points="${p2A.x},${p2A.y} ${p2B.x},${p2B.y} ${p2C.x},${p2C.y}"
+            fill="rgba(217, 119, 6, 0.14)" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4" />
+          <circle cx="${p2A.x}" cy="${p2A.y}" r="4" fill="#d97706" />
+          <text x="${p2A.x}" y="${p2A.y - 10}" fill="#b45309" font-size="12" font-weight="bold" text-anchor="middle">A'</text>
+        `;
+      }
+
+      // Marca de ángulo recto si C ≈ 90°
+      let rightAngleMark = '';
+      if (Math.abs(sol.C - 90) < 0.2) {
+        rightAngleMark = `<polyline points="${pC.x},${pC.y - 14} ${pC.x + 14},${pC.y - 14} ${pC.x + 14},${pC.y}" fill="none" stroke="#1d4ed8" stroke-width="2"/>`;
+      }
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg">
+          ${secondarySvg}
+          <polygon points="${pA.x},${pA.y} ${pB.x},${pB.y} ${pC.x},${pC.y}"
+            fill="rgba(29, 78, 216, 0.12)" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" />
+          ${rightAngleMark}
+          <!-- Vértices -->
+          <circle cx="${pA.x}" cy="${pA.y}" r="4.5" fill="#1e293b" />
+          <circle cx="${pB.x}" cy="${pB.y}" r="4.5" fill="#1e293b" />
+          <circle cx="${pC.x}" cy="${pC.y}" r="4.5" fill="#1e293b" />
+
+          <!-- Etiquetas Vértices / Ángulos -->
+          <text x="${pA.x}" y="${pA.y - 12}" fill="${knownMask.A ? '#1d4ed8' : '#0f172a'}" font-size="13" font-weight="bold" text-anchor="middle">${formatAngTxt('A')}</text>
+          <text x="${pB.x + 10}" y="${pB.y + 16}" fill="${knownMask.B ? '#1d4ed8' : '#0f172a'}" font-size="13" font-weight="bold" text-anchor="start">${formatAngTxt('B')}</text>
+          <text x="${pC.x - 10}" y="${pC.y + 16}" fill="${knownMask.C ? '#1d4ed8' : '#0f172a'}" font-size="13" font-weight="bold" text-anchor="end">${formatAngTxt('C')}</text>
+
+          <!-- Etiquetas Lados -->
+          <text x="${midA.x}" y="${midA.y}" fill="${knownMask.a ? '#1d4ed8' : '#475569'}" font-size="13" font-weight="bold" text-anchor="middle">${formatSideTxt('a')}</text>
+          <text x="${midB.x}" y="${midB.y}" fill="${knownMask.b ? '#1d4ed8' : '#475569'}" font-size="13" font-weight="bold" text-anchor="end">${formatSideTxt('b')}</text>
+          <text x="${midC.x}" y="${midC.y}" fill="${knownMask.c ? '#1d4ed8' : '#475569'}" font-size="13" font-weight="bold" text-anchor="start">${formatSideTxt('c')}</text>
+        </svg>
+      `;
+    }
+
+    function drawEmptySVG(containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = `
+        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="230,45 380,240 80,240" fill="rgba(148, 163, 184, 0.12)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,6"/>
+          <text x="230" y="34" fill="#64748b" font-size="14" font-weight="bold" text-anchor="middle">A</text>
+          <text x="392" y="246" fill="#64748b" font-size="14" font-weight="bold">B</text>
+          <text x="64" y="246" fill="#64748b" font-size="14" font-weight="bold">C</text>
+          <text x="230" y="260" fill="#64748b" font-size="13" text-anchor="middle">a</text>
+          <text x="142" y="140" fill="#64748b" font-size="13">b</text>
+          <text x="315" y="140" fill="#64748b" font-size="13">c</text>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       4. MODO A: COMPLETAR EL TRIÁNGULO
+       ========================================================================== */
+    let stateA = {
+      caseType: 'LAL',
+      knownMask: {},
+      solutions: null, // array de 1 o 2 soluciones (o [] si imposible)
+      solvedAlready: false
+    };
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateModeA() {
+      const diff = getDiffMode();
+      let casePool = ['LAL', 'LLL', 'ALA'];
+      if (diff === 'basic') casePool = ['rect', 'LAL', 'ALA'];
+      if (diff === 'challenge') casePool = ['LAL', 'LLL', 'ALA', 'LLA', 'LLA'];
+
+      const chosenCase = casePool[randInt(0, casePool.length - 1)];
+      let inputs = { a: null, b: null, c: null, A: null, B: null, C: null };
+      let knownMask = {};
+
+      if (chosenCase === 'rect') {
+        // Triángulo rectángulo en C = 90°
+        inputs.C = 90;
+        knownMask.C = true;
+        if (Math.random() < 0.5) {
+          // Dos lados
+          inputs.a = randInt(5, 16);
+          inputs.b = randInt(5, 16);
+          knownMask.a = true;
+          knownMask.b = true;
+        } else {
+          // Hipotenusa c y ángulo A
+          inputs.c = randInt(10, 24);
+          inputs.A = randInt(22, 68);
+          knownMask.c = true;
+          knownMask.A = true;
+        }
+      } else if (chosenCase === 'LAL') {
+        inputs.a = randInt(7, 18);
+        inputs.b = randInt(7, 18);
+        inputs.C = randInt(30, 130);
+        knownMask = { a: true, b: true, C: true };
+      } else if (chosenCase === 'LLL') {
+        const a = randInt(7, 16);
+        const b = randInt(7, 16);
+        const minC = Math.abs(a - b) + 2;
+        const maxC = a + b - 2;
+        const c = randInt(minC, maxC);
+        inputs = { a, b, c, A: null, B: null, C: null };
+        knownMask = { a: true, b: true, c: true };
+      } else if (chosenCase === 'ALA') {
+        const A = randInt(28, 75);
+        const B = randInt(28, 75);
+        const c = randInt(8, 20);
+        inputs = { a: null, b: null, c, A, B, C: null };
+        knownMask = { c: true, A: true, B: true };
+      } else if (chosenCase === 'LLA') {
+        // Generar caso ambiguo de 2 soluciones con alta probabilidad (o 0/1)
+        const roll = Math.random();
+        const A = randInt(25, 45);
+        const b = randInt(12, 20);
+        const h = b * Math.sin(A * DEG2RAD);
+        let a;
+        if (roll < 0.65) {
+          // 2 soluciones: h < a < b
+          a = round2(h + (b - h) * (0.25 + Math.random() * 0.5));
+        } else if (roll < 0.85) {
+          // 1 solución: a >= b
+          a = b + randInt(2, 6);
+        } else {
+          // 0 soluciones: a < h
+          a = Math.max(1, round2(h * 0.7));
+        }
+        inputs = { a, b, c: null, A, B: null, C: null };
+        knownMask = { a: true, b: true, A: true };
+      }
+
+      const res = solveTriangleFrom3(inputs);
+      stateA = {
+        caseType: chosenCase,
+        knownMask,
+        rawInputs: inputs,
+        solutions: res.status === 'ok' ? res.solutions : [],
+        solvedAlready: false
+      };
+
+      renderModeA();
+    }
+
+    function renderModeA() {
+      const t = i18n[currentLang];
+      const badgeText = t.caseNames[stateA.caseType] || stateA.caseType;
+      document.getElementById('modeA-type-badge').textContent = badgeText;
+
+      // Mostrar selector de caso ambiguo solo en nivel reto o si el caso es LLA
+      const ambBox = document.getElementById('ambiguous-selector-A');
+      if (stateA.caseType === 'LLA') {
+        ambBox.style.display = 'block';
+        document.getElementById('sel-amb-count-A').value = '1';
+      } else {
+        ambBox.style.display = 'none';
+      }
+
+      const keys = ['a', 'b', 'c', 'A', 'B', 'C'];
+      keys.forEach(k => {
+        const inp = document.getElementById(`inA-${k}`);
+        inp.className = '';
+        if (stateA.knownMask[k]) {
+          const rawVal = stateA.rawInputs[k];
+          inp.value = ['A', 'B', 'C'].includes(k) ? formatAngle(rawVal) : round2(rawVal);
+          inp.disabled = true;
+          inp.classList.add('known-val');
+        } else {
+          inp.value = '';
+          inp.disabled = false;
+        }
+      });
+
+      document.getElementById('inA-P').value = '';
+      document.getElementById('inA-P').className = '';
+      document.getElementById('inA-S').value = '';
+      document.getElementById('inA-S').className = '';
+
+      const fb = document.getElementById('feedback-A');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+
+      if (stateA.solutions.length > 0) {
+        drawTriangleSVG(
+          'svg-container-A',
+          stateA.solutions[0],
+          stateA.knownMask,
+          stateA.solutions.length > 1 ? stateA.solutions[1] : null
+        );
+      } else {
+        drawEmptySVG('svg-container-A');
+      }
+    }
+
+    function toggleAreaFieldsA() {
+      const checked = document.getElementById('chk-area-A').checked;
+      document.getElementById('extra-fields-A').style.display = checked ? 'grid' : 'none';
+    }
+
+    function isClose(userVal, targetVal, tol = 0.08) {
+      if (isNaN(userVal)) return false;
+      return Math.abs(userVal - targetVal) <= tol;
+    }
+
+    function checkModeA() {
+      const t = i18n[currentLang];
+      const fb = document.getElementById('feedback-A');
+
+      // Comprobar caso ambiguo si aplica
+      if (stateA.caseType === 'LLA') {
+        const userCount = parseInt(document.getElementById('sel-amb-count-A').value, 10);
+        const actualCount = stateA.solutions.length;
+        if (userCount !== actualCount) {
+          fb.className = 'feedback-box error visible';
+          fb.textContent = currentLang === 'es'
+            ? `El número de soluciones seleccionado (${userCount}) no es correcto. Analiza la relación entre el lado opuesto y la altura.`
+            : `Hautatutako soluzio kopurua (${userCount}) ez da zuzena. Aztertu aurkako aldearen eta altueraren arteko erlazioa.`;
+          if (!stateA.solvedAlready) { updateScore(false); stateA.solvedAlready = true; }
+          return;
+        }
+        if (actualCount === 0) {
+          fb.className = 'feedback-box success visible';
+          fb.textContent = t.msgCorrect;
+          if (!stateA.solvedAlready) { updateScore(true); stateA.solvedAlready = true; }
+          return;
+        }
+      }
+
+      const unknownKeys = ['a', 'b', 'c', 'A', 'B', 'C'].filter(k => !stateA.knownMask[k]);
+      const checkExtra = document.getElementById('chk-area-A').checked;
+
+      // Validar contra cualquiera de las soluciones válidas (por si hay 2 en LLA)
+      let bestMatchIndex = 0;
+      let maxHits = -1;
+
+      stateA.solutions.forEach((sol, idx) => {
+        let hits = 0;
+        unknownKeys.forEach(k => {
+          const uVal = parseFloat(document.getElementById(`inA-${k}`).value);
+          const expected = ['A', 'B', 'C'].includes(k) ? formatAngle(sol[k]) : round2(sol[k]);
+          if (isClose(uVal, expected)) hits++;
+        });
+        if (hits > maxHits) {
+          maxHits = hits;
+          bestMatchIndex = idx;
+        }
+      });
+
+      const targetSol = stateA.solutions[bestMatchIndex];
+      let allOk = true;
+
+      unknownKeys.forEach(k => {
+        const inp = document.getElementById(`inA-${k}`);
+        const uVal = parseFloat(inp.value);
+        const expected = ['A', 'B', 'C'].includes(k) ? formatAngle(targetSol[k]) : round2(targetSol[k]);
+        if (isClose(uVal, expected)) {
+          inp.classList.remove('wrong-val');
+          inp.classList.add('correct-val');
+        } else {
+          inp.classList.remove('correct-val');
+          inp.classList.add('wrong-val');
+          allOk = false;
+        }
+      });
+
+      if (checkExtra) {
+        const inpP = document.getElementById('inA-P');
+        const inpS = document.getElementById('inA-S');
+        if (isClose(parseFloat(inpP.value), round2(targetSol.P), 0.15)) {
+          inpP.className = 'correct-val';
+        } else {
+          inpP.className = 'wrong-val';
+          allOk = false;
+        }
+        if (isClose(parseFloat(inpS.value), round2(targetSol.S), 0.25)) {
+          inpS.className = 'correct-val';
+        } else {
+          inpS.className = 'wrong-val';
+          allOk = false;
+        }
+      }
+
+      if (allOk) {
+        fb.className = 'feedback-box success visible';
+        fb.textContent = stateA.solutions.length > 1
+          ? `${t.msgCorrect} (${t.msgAmbSolved})`
+          : t.msgCorrect;
+        if (!stateA.solvedAlready) { updateScore(true); stateA.solvedAlready = true; }
+      } else {
+        fb.className = 'feedback-box error visible';
+        fb.textContent = t.msgPartial;
+        if (!stateA.solvedAlready) { updateScore(false); stateA.solvedAlready = true; }
+      }
+    }
+
+    function revealModeA() {
+      const t = i18n[currentLang];
+      const fb = document.getElementById('feedback-A');
+      stateA.solvedAlready = true;
+
+      if (stateA.caseType === 'LLA') {
+        document.getElementById('sel-amb-count-A').value = String(stateA.solutions.length);
+      }
+
+      if (stateA.solutions.length === 0) {
+        fb.className = 'feedback-box info visible';
+        fb.textContent = t.msgNoTriangle;
+        return;
+      }
+
+      const sol = stateA.solutions[0];
+      ['a', 'b', 'c', 'A', 'B', 'C'].forEach(k => {
+        if (!stateA.knownMask[k]) {
+          const inp = document.getElementById(`inA-${k}`);
+          inp.value = ['A', 'B', 'C'].includes(k) ? formatAngle(sol[k]) : round2(sol[k]);
+          inp.className = 'correct-val';
+        }
+      });
+
+      document.getElementById('inA-P').value = round2(sol.P);
+      document.getElementById('inA-S').value = round2(sol.S);
+
+      let extraMsg = t.msgSolutionShown;
+      if (stateA.solutions.length > 1) {
+        const s2 = stateA.solutions[1];
+        const angUnit = getUnitMode() === 'deg' ? '°' : ' rad';
+        extraMsg += ` | Sol. 2: a=${round2(s2.a)}, b=${round2(s2.b)}, c=${round2(s2.c)}, A=${formatAngle(s2.A)}${angUnit}, B=${formatAngle(s2.B)}${angUnit}, C=${formatAngle(s2.C)}${angUnit}`;
+      }
+
+      fb.className = 'feedback-box info visible';
+      fb.textContent = extraMsg;
+    }
+
+    /* ==========================================================================
+       5. MODO B: PROBLEMAS CONTEXTUALIZADOS DE BACHILLERATO
+       ========================================================================== */
+    let currentProblemB = null;
+    let problemBSolved = false;
+
+    function generateModeB() {
+      const catFilter = document.getElementById('prob-category-select').value;
+      const categories = ['double', 'topo', 'nav', '3d'];
+      const chosenCat = catFilter === 'all' ? categories[randInt(0, categories.length - 1)] : catFilter;
+
+      problemBSolved = false;
+      const fb = document.getElementById('feedback-B');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+
+      if (chosenCat === 'double') {
+        // Doble observación de altura inaccesible
+        const d = randInt(25, 80);
+        const alpha = randInt(22, 36); // ángulo lejano
+        const beta = alpha + randInt(12, 22); // ángulo cercano
+        const h = (d * Math.tan(alpha * DEG2RAD) * Math.tan(beta * DEG2RAD)) /
+                  (Math.tan(beta * DEG2RAD) - Math.tan(alpha * DEG2RAD));
+        const distCercana = h / Math.tan(beta * DEG2RAD);
+
+        currentProblemB = {
+          category: 'double',
+          params: { d, alpha, beta },
+          answers: [
+            { id: 'ans-h', labelEs: 'Altura de la antena (h) [m]', labelEus: 'Antenaren altuera (h) [m]', val: round2(h) },
+            { id: 'ans-x', labelEs: 'Distancia desde el punto más cercano a la base (x) [m]', labelEus: 'Puntutik oinarrira dagoen distantzia hurbilena (x) [m]', val: round2(distCercana) }
+          ],
+          getText: (lang) => {
+            const aStr = `${formatAngle(alpha)}${getUnitMode() === 'deg' ? '°' : ' rad'}`;
+            const bStr = `${formatAngle(beta)}${getUnitMode() === 'deg' ? '°' : ' rad'}`;
+            if (lang === 'es') {
+              return `Desde un punto A del suelo se observa el extremo superior de una antena vertical con un ángulo de elevación de ${aStr}. Si nos acercamos ${d} metros en línea recta hacia la base hasta un punto B, el nuevo ángulo de elevación es de ${bStr}. Calcula la altura de la antena y la distancia horizontal desde B hasta su base.`;
+            }
+            return `Lurreko A puntu batetik antena bertikal baten goiko muturra ${aStr}-ko goratze-angeluarekin ikusten da. Oinarrirantz lerro zuzenean ${d} metro hurbiltzen bagara B punturaino, goratze-angelu berria ${bStr}-koa da. Kalkulatu antenaren altuera eta B puntutik oinarrira dagoen distantzia horizontala.`;
+          },
+          renderSketch: () => {
+            return `
+              <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+                <line x1="40" y1="245" x2="410" y2="245" stroke="#475569" stroke-width="2" />
+                <line x1="380" y1="245" x2="380" y2="65" stroke="#1d4ed8" stroke-width="4" />
+                <line x1="70" y1="245" x2="380" y2="65" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,4" />
+                <line x1="230" y1="245" x2="380" y2="65" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4" />
+                <text x="65" y="264" font-size="13" font-weight="bold">A (${formatAngle(alpha)}°)</text>
+                <text x="225" y="264" font-size="13" font-weight="bold">B (${formatAngle(beta)}°)</text>
+                <text x="150" y="236" font-size="12" fill="#0f766e" font-weight="bold">d = ${d} m</text>
+                <text x="305" y="236" font-size="12" fill="#64748b" font-weight="bold">x = ?</text>
+                <text x="392" y="155" font-size="13" fill="#1d4ed8" font-weight="bold">h = ?</text>
+              </svg>
+            `;
+          }
+        };
+      } else if (chosenCat === 'topo') {
+        // Topografía: distancia entre dos puntos inaccesibles A y B desde base CD
+        const base = randInt(80, 200);
+        const angA = randInt(42, 75);
+        const angB = randInt(45, 78);
+        const angC = 180 - angA - angB;
+        const distAC = (base * Math.sin(angB * DEG2RAD)) / Math.sin(angC * DEG2RAD);
+        const distBC = (base * Math.sin(angA * DEG2RAD)) / Math.sin(angC * DEG2RAD);
+
+        currentProblemB = {
+          category: 'topo',
+          answers: [
+            { id: 'ans-ac', labelEs: 'Distancia del punto A al islote C [m]', labelEus: 'A puntutik C uhartetxora dagoen distantzia [m]', val: round2(distAC) },
+            { id: 'ans-bc', labelEs: 'Distancia del punto B al islote C [m]', labelEus: 'B puntutik C uhartetxora dagoen distantzia [m]', val: round2(distBC) }
+          ],
+          getText: (lang) => {
+            const aStr = `${formatAngle(angA)}${getUnitMode() === 'deg' ? '°' : ' rad'}`;
+            const bStr = `${formatAngle(angB)}${getUnitMode() === 'deg' ? '°' : ' rad'}`;
+            if (lang === 'es') {
+              return `Para calcular la distancia a un islote C desde la costa, se mide una base rectilínea AB de ${base} m. Desde A se observa el islote formando un ángulo CAB = ${aStr}, y desde B se observa con un ángulo CBA = ${bStr}. Halla las distancias AC y BC.`;
+            }
+            return `Kostaldetik C uhartetxo bateraino dagoen distantzia kalkulatzeko, ${base} m-ko AB oinarri zuzen bat neurtzen da. A-tik uhartetxoa CAB = ${aStr} angeluarekin ikusten da, eta B-tik CBA = ${bStr} angeluarekin. Kalkulatu AC eta BC distantziak.`;
+          },
+          renderSketch: () => `
+            <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="240,55 380,235 80,235" fill="rgba(15, 118, 110, 0.12)" stroke="#0f766e" stroke-width="2.5"/>
+              <text x="240" y="42" font-size="13" font-weight="bold" text-anchor="middle">C (Islote / Uhartetxoa)</text>
+              <text x="72" y="254" font-size="13" font-weight="bold">A (${formatAngle(angA)}°)</text>
+              <text x="360" y="254" font-size="13" font-weight="bold">B (${formatAngle(angB)}°)</text>
+              <text x="230" y="255" font-size="13" fill="#1d4ed8" font-weight="bold" text-anchor="middle">AB = ${base} m</text>
+            </svg>
+          `
+        };
+      } else if (chosenCat === 'nav') {
+        // Navegación y rumbos (Teorema del Coseno)
+        const v1 = randInt(18, 32);
+        const v2 = randInt(20, 36);
+        const tHoras = randInt(2, 4);
+        const r1 = randInt(20, 55); // N r1 E
+        const r2 = randInt(25, 65); // S r2 E
+        const angSeparacion = 180 - r1 - r2;
+        const d1 = v1 * tHoras;
+        const d2 = v2 * tHoras;
+        const distEntreBarcos = Math.sqrt(d1 * d1 + d2 * d2 - 2 * d1 * d2 * Math.cos(angSeparacion * DEG2RAD));
+
+        currentProblemB = {
+          category: 'nav',
+          answers: [
+            { id: 'ans-sep', labelEs: 'Distancia entre ambos barcos [km]', labelEus: 'Bi itsasontzien arteko distantzia [km]', val: round2(distEntreBarcos) }
+          ],
+          getText: (lang) => {
+            const u = getUnitMode() === 'deg' ? '°' : ' rad';
+            const r1s = `${formatAngle(r1)}${u}`;
+            const r2s = `${formatAngle(r2)}${u}`;
+            if (lang === 'es') {
+              return `Dos barcos parten simultáneamente del mismo puerto. El primero navega con rumbo N ${r1s} E a una velocidad constante de ${v1} km/h, mientras que el segundo lo hace con rumbo S ${r2s} E a ${v2} km/h. ¿Qué distancia en línea recta los separa al cabo de ${tHoras} horas?`;
+            }
+            return `Bi itsasontzi aldi berean abiatzen dira portu beretik. Lehenengoak I ${r1s} E norabidean nabigatzen du ${v1} km/h-ko abiadura konstantean, eta bigarrenak H ${r2s} E norabidean ${v2} km/h-ko abiaduran. Zer distantzia dago bien artean lerro zuzenean ${tHoras} orduren buruan?`;
+          },
+          renderSketch: () => `
+            <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+              <line x1="120" y1="30" x2="120" y2="270" stroke="#94a3b8" stroke-dasharray="4,4" />
+              <line x1="60" y1="150" x2="400" y2="150" stroke="#94a3b8" stroke-dasharray="4,4" />
+              <polygon points="120,150 280,60 310,235" fill="rgba(29,78,216,0.12)" stroke="#1d4ed8" stroke-width="2.5"/>
+              <text x="115" y="25" font-size="12" fill="#64748b">N / I</text>
+              <text x="115" y="285" font-size="12" fill="#64748b">S / H</text>
+              <text x="200" y="92" font-size="12" font-weight="bold" fill="#1d4ed8">d₁ = ${d1} km</text>
+              <text x="205" y="212" font-size="12" font-weight="bold" fill="#1d4ed8">d₂ = ${d2} km</text>
+              <text x="312" y="152" font-size="13" font-weight="bold" fill="#d97706">d = ?</text>
+            </svg>
+          `
+        };
+      } else {
+        // 3D básico: Torre observada desde dos puntos A y B no alineados en el suelo
+        const baseAB = randInt(40, 90);
+        const angCAB = randInt(45, 70);
+        const angCBA = randInt(45, 70);
+        const elevA = randInt(25, 42);
+        const angACB = 180 - angCAB - angCBA;
+        const distAC = (baseAB * Math.sin(angCBA * DEG2RAD)) / Math.sin(angACB * DEG2RAD);
+        const alturaTorre = distAC * Math.tan(elevA * DEG2RAD);
+
+        currentProblemB = {
+          category: '3d',
+          answers: [
+            { id: 'ans-ac3d', labelEs: 'Distancia horizontal desde A hasta la base de la torre [m]', labelEus: 'A puntutik dorrearen oinarrira dagoen distantzia horizontala [m]', val: round2(distAC) },
+            { id: 'ans-h3d', labelEs: 'Altura de la torre [m]', labelEus: 'Dorrearen altuera [m]', val: round2(alturaTorre) }
+          ],
+          getText: (lang) => {
+            const u = getUnitMode() === 'deg' ? '°' : ' rad';
+            const cab = `${formatAngle(angCAB)}${u}`;
+            const cba = `${formatAngle(angCBA)}${u}`;
+            const elA = `${formatAngle(elevA)}${u}`;
+            if (lang === 'es') {
+              return `Para hallar la altura de una torre vertical cuya base es C, se eligen dos puntos A y B en el plano horizontal separados por ${baseAB} m. En el triángulo horizontal ABC se miden los ángulos CAB = ${cab} y CBA = ${cba}. Además, desde A se observa la cúspide de la torre con un ángulo de elevación de ${elA}. Calcula la distancia horizontal AC y la altura de la torre.`;
+            }
+            return `Oinarria C puntuan duen dorre bertikal baten altuera kalkulatzeko, plano horizontalean ${baseAB} m-ra dauden A eta B puntuak aukeratzen dira. ABC triangelu horizontalean CAB = ${cab} eta CBA = ${cba} angeluak neurtzen dira. Gainera, A puntutik dorrearen gailurra ${elA}-ko goratze-angeluarekin ikusten da. Kalkulatu AC distantzia horizontala eta dorrearen altuera.`;
+          },
+          renderSketch: () => `
+            <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+              <!-- Triángulo base horizontal -->
+              <polygon points="80,230 330,245 260,165" fill="rgba(15,118,110,0.12)" stroke="#0f766e" stroke-width="2"/>
+              <!-- Torre vertical en C(260,165) -->
+              <line x1="260" y1="165" x2="260" y2="45" stroke="#1d4ed8" stroke-width="4"/>
+              <line x1="80" y1="230" x2="260" y2="45" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+              <text x="65" y="235" font-size="13" font-weight="bold">A</text>
+              <text x="338" y="250" font-size="13" font-weight="bold">B</text>
+              <text x="270" y="168" font-size="13" font-weight="bold">C</text>
+              <text x="270" y="105" font-size="13" fill="#1d4ed8" font-weight="bold">h = ?</text>
+              <text x="195" y="255" font-size="12" fill="#0f766e" font-weight="bold">AB = ${baseAB} m</text>
+            </svg>
+          `
+        };
+      }
+
+      renderProblemBText();
+    }
+
+    function renderProblemBText() {
+      const t = i18n[currentLang];
+      const catNames = {
+        double: t.optCatDouble,
+        topo: t.optCatTopo,
+        nav: t.optCatNav,
+        '3d': t.optCat3d
+      };
+      document.getElementById('prob-cat-badge').textContent = catNames[currentProblemB.category];
+      document.getElementById('prob-text').textContent = currentProblemB.getText(currentLang);
+
+      const container = document.getElementById('prob-inputs-container');
+      container.innerHTML = '';
+      currentProblemB.answers.forEach(ans => {
+        const div = document.createElement('div');
+        div.className = 'var-field';
+        div.innerHTML = `
+          <label><span>${currentLang === 'es' ? ans.labelEs : ans.labelEus}</span></label>
+          <input type="number" step="any" id="${ans.id}" />
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('svg-container-B').innerHTML = currentProblemB.renderSketch();
+    }
+
+    function toggleSketchB() {
+      const t = i18n[currentLang];
+      const box = document.getElementById('svg-container-B');
+      box.classList.toggle('visible');
+      document.getElementById('btn-sketch-B').textContent = box.classList.contains('visible')
+        ? t.btnSketchHide
+        : t.btnSketchShow;
+    }
+
+    function checkModeB() {
+      const t = i18n[currentLang];
+      const fb = document.getElementById('feedback-B');
+      let allOk = true;
+
+      currentProblemB.answers.forEach(ans => {
+        const inp = document.getElementById(ans.id);
+        const uVal = parseFloat(inp.value);
+        if (isClose(uVal, ans.val, 0.15)) {
+          inp.className = 'correct-val';
+        } else {
+          inp.className = 'wrong-val';
+          allOk = false;
+        }
+      });
+
+      if (allOk) {
+        fb.className = 'feedback-box success visible';
+        fb.textContent = t.msgCorrect;
+        if (!problemBSolved) { updateScore(true); problemBSolved = true; }
+      } else {
+        fb.className = 'feedback-box error visible';
+        fb.textContent = t.msgPartial;
+        if (!problemBSolved) { updateScore(false); problemBSolved = true; }
+      }
+    }
+
+    function revealModeB() {
+      const t = i18n[currentLang];
+      problemBSolved = true;
+      currentProblemB.answers.forEach(ans => {
+        const inp = document.getElementById(ans.id);
+        inp.value = ans.val;
+        inp.className = 'correct-val';
+      });
+      const fb = document.getElementById('feedback-B');
+      fb.className = 'feedback-box info visible';
+      fb.textContent = t.msgSolutionShown;
+      document.getElementById('svg-container-B').classList.add('visible');
+      document.getElementById('btn-sketch-B').textContent = t.btnSketchHide;
+    }
+
+    /* ==========================================================================
+       6. MODO C: CONSTRUCTOR Y RESOLVEDOR LIBRE DE TRIÁNGULOS
+       ========================================================================== */
+    let stateC = {
+      phase: 1, // 1: entrada libre, 2: validado (elegir modo), 3: usuario resolviendo, 4: solución mostrada
+      knownMask: {},
+      rawInputsDeg: {},
+      solutions: [],
+      activeSolIdx: 0
+    };
+
+    function updateStepTitleC() {
+      const t = i18n[currentLang];
+      const el = document.getElementById('step-title-C');
+      if (stateC.phase === 1) el.textContent = t.stepTitle1C;
+      else if (stateC.phase === 2) el.textContent = t.stepTitle2C;
+      else el.textContent = t.stepTitle3C;
+    }
+
+    function resetModeC() {
+      stateC = {
+        phase: 1,
+        knownMask: {},
+        rawInputsDeg: {},
+        solutions: [],
+        activeSolIdx: 0
+      };
+      ['a', 'b', 'c', 'A', 'B', 'C', 'P', 'S'].forEach(k => {
+        const inp = document.getElementById(`inC-${k}`);
+        if (inp) {
+          inp.value = '';
+          inp.disabled = false;
+          inp.className = '';
+        }
+      });
+
+      document.getElementById('extra-fields-C').style.display = 'none';
+      document.getElementById('sol-tabs-C').style.display = 'none';
+      document.getElementById('actions-phase1-C').style.display = 'flex';
+      document.getElementById('actions-phase2-C').style.display = 'none';
+      document.getElementById('actions-phase3-C').style.display = 'none';
+
+      const fb = document.getElementById('feedback-C');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+
+      updateStepTitleC();
+      drawEmptySVG('svg-container-C');
+    }
+
+    function buildTriangleC() {
+      const t = i18n[currentLang];
+      const fb = document.getElementById('feedback-C');
+      const keys = ['a', 'b', 'c', 'A', 'B', 'C'];
+      const inputsDeg = {};
+      const knownMask = {};
+
+      keys.forEach(k => {
+        const raw = document.getElementById(`inC-${k}`).value.trim();
+        if (raw === '') {
+          inputsDeg[k] = null;
+        } else {
+          const num = parseFloat(raw);
+          inputsDeg[k] = ['A', 'B', 'C'].includes(k) ? toDegrees(num) : num;
+          knownMask[k] = true;
+        }
+      });
+
+      const res = solveTriangleFrom3(inputsDeg);
+      if (res.status !== 'ok') {
+        fb.className = 'feedback-box error visible';
+        fb.textContent = t[res.reason] || res.reason;
+        return;
+      }
+
+      stateC.phase = 2;
+      stateC.knownMask = knownMask;
+      stateC.rawInputsDeg = inputsDeg;
+      stateC.solutions = res.solutions;
+      stateC.activeSolIdx = 0;
+
+      // Bloquear todos los campos temporalmente hasta que el usuario elija qué hacer
+      keys.forEach(k => {
+        const inp = document.getElementById(`inC-${k}`);
+        inp.disabled = true;
+        if (knownMask[k]) inp.classList.add('known-val');
+      });
+
+      document.getElementById('actions-phase1-C').style.display = 'none';
+      document.getElementById('actions-phase2-C').style.display = 'flex';
+      document.getElementById('actions-phase3-C').style.display = 'none';
+
+      updateStepTitleC();
+      drawTriangleSVG(
+        'svg-container-C',
+        stateC.solutions[0],
+        stateC.knownMask,
+        stateC.solutions.length > 1 ? stateC.solutions[1] : null
+      );
+
+      fb.className = 'feedback-box info visible';
+      fb.textContent = stateC.solutions.length > 1 ? t.msgValid2 : t.msgValid1;
+    }
+
+    function editInputsC() {
+      stateC.phase = 1;
+      ['a', 'b', 'c', 'A', 'B', 'C'].forEach(k => {
+        const inp = document.getElementById(`inC-${k}`);
+        inp.disabled = false;
+        inp.className = '';
+        if (!stateC.knownMask[k]) inp.value = '';
+      });
+      document.getElementById('extra-fields-C').style.display = 'none';
+      document.getElementById('sol-tabs-C').style.display = 'none';
+      document.getElementById('actions-phase1-C').style.display = 'flex';
+      document.getElementById('actions-phase2-C').style.display = 'none';
+      document.getElementById('actions-phase3-C').style.display = 'none';
+
+      const fb = document.getElementById('feedback-C');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+      updateStepTitleC();
+    }
+
+    function startUserSolveC() {
+      stateC.phase = 3;
+      ['a', 'b', 'c', 'A', 'B', 'C'].forEach(k => {
+        const inp = document.getElementById(`inC-${k}`);
+        if (stateC.knownMask[k]) {
+          inp.disabled = true;
+          inp.className = 'known-val';
+        } else {
+          inp.disabled = false;
+          inp.value = '';
+          inp.className = '';
+        }
+      });
+
+      document.getElementById('extra-fields-C').style.display = 'grid';
+      document.getElementById('inC-P').value = '';
+      document.getElementById('inC-P').disabled = false;
+      document.getElementById('inC-P').className = '';
+      document.getElementById('inC-S').value = '';
+      document.getElementById('inC-S').disabled = false;
+      document.getElementById('inC-S').className = '';
+
+      document.getElementById('actions-phase2-C').style.display = 'none';
+      document.getElementById('actions-phase3-C').style.display = 'flex';
+
+      const fb = document.getElementById('feedback-C');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+      updateStepTitleC();
+    }
+
+    function checkUserSolveC() {
+      const t = i18n[currentLang];
+      const fb = document.getElementById('feedback-C');
+      const unknownKeys = ['a', 'b', 'c', 'A', 'B', 'C'].filter(k => !stateC.knownMask[k]);
+
+      // Elegir la solución más cercana de entre las posibles
+      let bestIdx = 0;
+      let maxHits = -1;
+      stateC.solutions.forEach((sol, idx) => {
+        let hits = 0;
+        unknownKeys.forEach(k => {
+          const uVal = parseFloat(document.getElementById(`inC-${k}`).value);
+          const exp = ['A', 'B', 'C'].includes(k) ? formatAngle(sol[k]) : round2(sol[k]);
+          if (isClose(uVal, exp)) hits++;
+        });
+        if (hits > maxHits) { maxHits = hits; bestIdx = idx; }
+      });
+
+      const targetSol = stateC.solutions[bestIdx];
+      let allOk = true;
+
+      unknownKeys.forEach(k => {
+        const inp = document.getElementById(`inC-${k}`);
+        const uVal = parseFloat(inp.value);
+        const exp = ['A', 'B', 'C'].includes(k) ? formatAngle(targetSol[k]) : round2(targetSol[k]);
+        if (isClose(uVal, exp)) {
+          inp.className = 'correct-val';
+        } else {
+          inp.className = 'wrong-val';
+          allOk = false;
+        }
+      });
+
+      // Comprobar P y S si el alumno los ha rellenado (opcionales pero validables)
+      const valP = document.getElementById('inC-P').value.trim();
+      if (valP !== '') {
+        if (isClose(parseFloat(valP), round2(targetSol.P), 0.15)) {
+          document.getElementById('inC-P').className = 'correct-val';
+        } else {
+          document.getElementById('inC-P').className = 'wrong-val';
+          allOk = false;
+        }
+      }
+
+      const valS = document.getElementById('inC-S').value.trim();
+      if (valS !== '') {
+        if (isClose(parseFloat(valS), round2(targetSol.S), 0.25)) {
+          document.getElementById('inC-S').className = 'correct-val';
+        } else {
+          document.getElementById('inC-S').className = 'wrong-val';
+          allOk = false;
+        }
+      }
+
+      if (allOk) {
+        fb.className = 'feedback-box success visible';
+        fb.textContent = stateC.solutions.length > 1
+          ? `${t.msgCorrect} (${t.msgAmbSolved})`
+          : t.msgCorrect;
+      } else {
+        fb.className = 'feedback-box error visible';
+        fb.textContent = t.msgPartial;
+      }
+    }
+
+    function showFullSolutionC() {
+      const t = i18n[currentLang];
+      stateC.phase = 4;
+
+      if (stateC.solutions.length > 1) {
+        document.getElementById('sol-tabs-C').style.display = 'flex';
+      } else {
+        document.getElementById('sol-tabs-C').style.display = 'none';
+      }
+
+      document.getElementById('extra-fields-C').style.display = 'grid';
+      selectSolTabC(0);
+
+      const fb = document.getElementById('feedback-C');
+      fb.className = 'feedback-box info visible';
+      fb.textContent = t.msgSolutionShown;
+    }
+
+    function selectSolTabC(idx) {
+      stateC.activeSolIdx = idx;
+      document.getElementById('tab-sol1-C').classList.toggle('active', idx === 0);
+      document.getElementById('tab-sol2-C').classList.toggle('active', idx === 1);
+
+      const sol = stateC.solutions[idx];
+      ['a', 'b', 'c', 'A', 'B', 'C'].forEach(k => {
+        const inp = document.getElementById(`inC-${k}`);
+        inp.value = ['A', 'B', 'C'].includes(k) ? formatAngle(sol[k]) : round2(sol[k]);
+        inp.disabled = true;
+        inp.className = stateC.knownMask[k] ? 'known-val' : 'correct-val';
+      });
+
+      const inpP = document.getElementById('inC-P');
+      inpP.value = round2(sol.P);
+      inpP.disabled = true;
+      inpP.className = 'correct-val';
+
+      const inpS = document.getElementById('inC-S');
+      inpS.value = round2(sol.S);
+      inpS.disabled = true;
+      inpS.className = 'correct-val';
+
+      drawTriangleSVG(
+        'svg-container-C',
+        sol,
+        stateC.knownMask,
+        stateC.solutions.length > 1 ? stateC.solutions[idx === 0 ? 1 : 0] : null
+      );
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTranslations();
+    });
+  </script>
+</body>
+</html>
